@@ -1,5 +1,6 @@
 import ipaddress
 import math
+import csv
 
 
 def validate_ip(ip):
@@ -68,18 +69,38 @@ def sn_creator(ip, sn_count, ip_class):
     print(f"Requested Subnets: {sn_count}")
     print(f"Available Subnets: {len(subnets)}")
 
-    for i, subnet in enumerate(subnets[:sn_count], start=1):
-        print(f"\nSubnet {i}")
-        print(f"Network Address: {subnet.network_address}")
-        print(f"Subnet Mask: {subnet.netmask}")
-        print(f"Broadcast Address: {subnet.broadcast_address}")
+    with open("subnetterator.csv", "w", newline="") as csvfile:
+        fieldnames = [
+            "Subnet #",
+            "Network Address",
+            "Useable Hosts",
+            "Broadcast Address",
+        ]
+        writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+        writer.writeheader()
 
-        hosts = list(subnet.hosts())
+        for i, subnet in enumerate(subnets[:sn_count], start=1):
+            print(f"\nSubnet {i}")
+            print(f"Network Address: {subnet.network_address}")
+            print(f"Subnet Mask: {subnet.netmask}")
+            print(f"Broadcast Address: {subnet.broadcast_address}")
 
-        if hosts:
-            print(f"Usable Hosts: {hosts[0]} - {hosts[-1]}")
-        else:
-            print("Usable IP Range: No usable hosts")
+            hosts = list(subnet.hosts())
+
+            if hosts:
+                print(f"Useable Hosts: {hosts[0]} - {hosts[-1]}")
+
+            else:
+                print("Usable IP Range: No usable hosts")
+
+            writer.writerow(
+                {
+                    "Subnet #": i,
+                    "Network Address": subnet.network_address,
+                    "Useable Hosts": f"{hosts[0]} - {hosts[-1]}",
+                    "Broadcast Address": subnet.broadcast_address,
+                }
+            )
 
 
 def is_subnettable(ip):
