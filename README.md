@@ -17,6 +17,6 @@ A lightweight, zero-dependency Python CLI tool for breaking down IPv4 networks i
 Clone the repository and run the script directly:
 
 ```bash
-git clone [https://github.com/lechies-codes/subnetterator.git](https://github.com/lechies-codes/subnetterator.git)
+git clone https://github.com/lechies-codes/subnetterator/
 cd subnetterator
 python subnetterator.py
