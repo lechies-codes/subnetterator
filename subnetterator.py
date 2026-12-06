@@ -1,5 +1,7 @@
 import ipaddress
 import math
+import csv
+import os
 
 
 def validate_ip(ip):
@@ -77,9 +79,48 @@ def sn_creator(ip, sn_count, ip_class):
         hosts = list(subnet.hosts())
 
         if hosts:
-            print(f"Usable Hosts: {hosts[0]} - {hosts[-1]}")
+            print(f"Useable Hosts: {hosts[0]} - {hosts[-1]}")
+
         else:
             print("Usable IP Range: No usable hosts")
+
+    while True:
+        try:
+            choice = input("\nWould you like to create a csv file?: ")
+            if choice.lower() == "y":
+                filename = input("\nEnter filename: ")
+                with open(f"{filename}.csv", "w", newline="") as csvfile:
+                    fieldnames = [
+                        "Subnet #",
+                        "Network Address",
+                        "Useable Hosts",
+                        "Broadcast Address",
+                    ]
+                    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+                    writer.writeheader()
+                    for i, subnet in enumerate(subnets[:sn_count], start=1):
+                        writer.writerow(
+                            {
+                                "Subnet #": i,
+                                "Network Address": subnet.network_address,
+                                "Useable Hosts": f"{hosts[0]} - {hosts[-1]}",
+                                "Broadcast Address": subnet.broadcast_address,
+                            }
+                        )
+                cwd = os.getcwd()
+                print(f"{filename}.csv saved at {cwd}")
+                print("\nExiting...")
+                break
+            elif choice.lower() == "n":
+                print("Exiting...")
+                break
+            else:
+                print("Unexpected input! Please select y/n")
+                continue
+
+        except ValueError:
+            print("Unexpected input! Please select y/n")
+            continue
 
 
 def is_subnettable(ip):
