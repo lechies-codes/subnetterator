@@ -86,7 +86,7 @@ def sn_creator(ip, sn_count, ip_class):
 
     while True:
         try:
-            choice = input("\nWould you like to create a csv file?: ")
+            choice = input("\nWould you like to create a csv file (y/n)?: ")
             if choice.lower() == "y":
                 filename = input("\nEnter filename: ")
                 with open(f"{filename}.csv", "w", newline="") as csvfile:
